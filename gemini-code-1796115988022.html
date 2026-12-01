@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2Gether – Hitta folk att göra aktiviteter med</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <h1>2Gether</h1>
+      <p>Hitta sällskap (16+) för fika, träning, film och äventyr i närheten</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Steg 1: Skapa aktivitetsaffisch -->
+    <section class="card form-section">
+      <h2>Skapa en aktivitetsaffisch</h2>
+      <form id="poster-form">
+        <div class="grid-2">
+          <div>
+            <label for="title">Aktivitet *</label>
+            <input type="text" id="title" placeholder="T.ex. Kvällsfika eller 5 km löpning" required />
+          </div>
+          <div>
+            <label for="category">Kategori *</label>
+            <select id="category" required>
+              <option value="Fika">Fika</option>
+              <option value="Träning">Träning</option>
+              <option value="Film & Kultur">Film & Kultur</option>
+              <option value="Studier">Studier</option>
+              <option value="Äventyr">Äventyr</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div>
+            <label for="creator-age">Din ålder (minst 16) *</label>
+            <input type="number" id="creator-age" min="1" max="99" placeholder="18" required />
+          </div>
+          <div>
+            <label for="age-range">Sökt åldersspann *</label>
+            <input type="text" id="age-range" placeholder="T.ex. 16–22 år" required />
+          </div>
+          <div>
+            <label for="distance">Max avstånd (km) *</label>
+            <input type="number" id="distance" min="1" max="100" value="5" required />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label for="spots">Antal platser *</label>
+            <input type="number" id="spots" min="1" max="20" value="3" required />
+          </div>
+          <div>
+            <label for="location">Plats / Område *</label>
+            <input type="text" id="location" placeholder="T.ex. Stockholm City" required />
+          </div>
+        </div>
+
+        <label for="description">Beskrivning *</label>
+        <textarea id="description" rows="2" placeholder="Berätta kort vad ni ska göra och när..." required></textarea>
+
+        <p id="form-error" class="error-msg"></p>
+        <button type="submit" class="btn-primary">Publicera affisch</button>
+      </form>
+    </section>
+
+    <!-- Steg 2: Filtrera affischer -->
+    <section class="filters">
+      <h2>Aktuella aktivitetsaffischer</h2>
+      <div class="filter-bar">
+        <select id="filter-category">
+          <option value="ALL">Alla kategorier</option>
+        </select>
+        <input type="number" id="filter-distance" placeholder="Max avstånd (km)" min="1" />
+        <button id="reset-filters" class="btn-secondary" type="button">Återställ</button>
+      </div>
+    </section>
+
+    <!-- Affischflöde -->
+    <section id="poster-feed" class="poster-grid"></section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
